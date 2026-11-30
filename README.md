@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>Hi there, I'm Rodrigo Mendes 👋</h1>
+  <h1>Hi there 👋</h1>
   <p><strong>Full Stack Developer • Linux &amp; Game Dev Enthusiast</strong></p>
 </div>
 
