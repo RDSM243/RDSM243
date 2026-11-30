@@ -17,8 +17,6 @@
 
 ### 👨‍💻 About Me
 
-<img align="right" alt="Coding" width="260" src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" />
-
 I'm a **Full Stack Software Developer** from Brazil, currently working at **COINPEL** building internal and public web systems for the city hall with **PHP, Laravel, PostgreSQL, JavaScript, and Docker**.
 
 - 🎓 Studying **Systems Analysis and Development** at **Unisinos** & **Computer Science** at **UFPel**
@@ -26,11 +24,11 @@ I'm a **Full Stack Software Developer** from Brazil, currently working at **COIN
 - 🎮 Hobbyist **Game Developer** — building games with **Godot** and custom low-level frameworks (**C++ / SDL**)
 - 🐧 Open-source tinkerer — from Linux userspace HID drivers to desktop shell plugins
 
-<br clear="right" />
-
 ---
 
 ### 🛠️ Tech Stack
+
+<img align="right" alt="Coding" width="260" src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" />
 
 **Back-end & Databases**  
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
@@ -50,6 +48,8 @@ I'm a **Full Stack Software Developer** from Brazil, currently working at **COIN
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![Godot](https://img.shields.io/badge/Godot-478CBF?style=for-the-badge&logo=godot-engine&logoColor=white)
+
+<br clear="right" />
 
 ---
 
