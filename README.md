@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>Hi there 👋</h1>
+  <h1>Hi There! 👋</h1>
   <p><strong>Full Stack Developer • Linux &amp; Game Dev Enthusiast</strong></p>
 </div>
 
