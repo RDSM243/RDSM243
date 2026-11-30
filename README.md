@@ -16,12 +16,16 @@
 
 ### 👨‍💻 About Me
 
-I'm a **Full Stack Software Developer** based in Brazil, currently working at **COINPEL** building internal and public web systems for the city hall with **PHP, Laravel, PostgreSQL, JavaScript, and Docker**.
+<img align="right" alt="Coding" width="260" src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" />
+
+I'm a **Full Stack Software Developer** from Brazil, currently working at **COINPEL** building internal and public web systems for the city hall with **PHP, Laravel, PostgreSQL, JavaScript, and Docker**.
 
 - 🎓 Studying **Systems Analysis and Development** at **Unisinos** & **Computer Science** at **UFPel**
 - ⚙️ Focused on **clean backend architecture**, **SQL performance**, **REST APIs**, and **Linux systems**
 - 🎮 Hobbyist **Game Developer** — building games with **Godot** and custom low-level frameworks (**C++ / SDL**)
 - 🐧 Open-source tinkerer — from Linux userspace HID drivers to desktop shell plugins
+
+<br clear="right" />
 
 ---
 
