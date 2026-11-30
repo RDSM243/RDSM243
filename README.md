@@ -1,5 +1,6 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:2563eb&height=180&section=header&text=Rodrigo%20Mendes&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=Full%20Stack%20Developer%20%7C%20Linux%20%26%20Game%20Dev%20Enthusiast&descAlignY=60&descSize=16" width="100%" />
+  <h1>Hi there, I'm Rodrigo Mendes 👋</h1>
+  <p><strong>Full Stack Developer • Linux &amp; Game Dev Enthusiast</strong></p>
 </div>
 
 <p align="center">
