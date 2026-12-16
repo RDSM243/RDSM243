@@ -76,6 +76,219 @@ FALLBACK_WEATHER = {
     "label": "coastal",
 }
 
+ICON_PALETTES = {
+    "PHP": {"a": "#4f5b93", "b": "#777bb4", "w": "#f8fafc"},
+    "Laravel": {"r": "#ff2d20", "l": "#ff6b61"},
+    "PostgreSQL": {"b": "#336791", "l": "#60a5fa", "w": "#f8fafc"},
+    "Python": {"b": "#3776ab", "y": "#ffd43b", "w": "#ffffff"},
+    "TypeScript": {"b": "#3178c6", "w": "#ffffff"},
+    "JS": {"y": "#f7df1e", "k": "#111827"},
+    "React": {"c": "#61dafb", "w": "#e0f2fe"},
+    "Tailwind": {"c": "#38bdf8", "l": "#7dd3fc"},
+    "Linux": {"k": "#475569", "d": "#0f172a", "w": "#f8fafc", "y": "#facc15"},
+    "Docker": {"b": "#2496ed", "c": "#7dd3fc", "w": "#f8fafc"},
+    "Git": {"r": "#f05032", "w": "#ffffff"},
+    "C++": {"b": "#00599c", "l": "#659ad2", "w": "#ffffff"},
+    "Godot": {"b": "#478cbf", "l": "#7dd3fc", "w": "#ffffff", "k": "#0f172a"},
+    "SDL": {"b": "#60a5fa", "d": "#1e3a8a", "p": "#f472b6", "w": "#e2e8f0"},
+}
+
+ICON_SPRITES = {
+    "PHP": [
+        "..aaaaaa..",
+        ".abbbbbba.",
+        "abwwwwbbba",
+        "abwbbwbwwa",
+        "abwwwwbwwa",
+        "abwbbbbwba",
+        "abwbbbbwba",
+        ".abbbbbba.",
+        "..aaaaaa..",
+        "..........",
+    ],
+    "Laravel": [
+        ".rr.......",
+        ".rll......",
+        ".rll..rr..",
+        ".rll..rll.",
+        ".rll..rll.",
+        ".rllrrrrl.",
+        ".rlllllll.",
+        "..rrrrrll.",
+        "....rrrr..",
+        "..........",
+    ],
+    "PostgreSQL": [
+        "..bbbbbb..",
+        ".bllllllb.",
+        "bllwllwllb",
+        "bllllllllb",
+        "bllbbbbllb",
+        ".blb..blb.",
+        ".blb..bbb.",
+        "..bb...bb.",
+        ".......bb.",
+        "........b.",
+    ],
+    "Python": [
+        "...bbbb...",
+        "..bwlbbb..",
+        "..bbbbbb..",
+        ".bbbbbby..",
+        ".bbbbbyyy.",
+        "..bbbbyyy.",
+        "...yyyyyy.",
+        "..yyyywyy.",
+        "...yyyy...",
+        "..........",
+    ],
+    "TypeScript": [
+        ".bbbbbbbb.",
+        "bbbbbbbbbb",
+        "bbbbbbbbbb",
+        "bbbbbbbbbb",
+        "bwwwbbwwwb",
+        "bbwbbbwbbb",
+        "bbwbbbwwwb",
+        "bbwbbbbbw.",
+        "bbwbbbwwwb",
+        ".bbbbbbbb.",
+    ],
+    "JS": [
+        ".yyyyyyyy.",
+        "yyyyyyyyyy",
+        "yyyyyyyyyy",
+        "yyyyyyyyyy",
+        "yyykbykkky",
+        "yyykbykyyy",
+        "yyykbykkky",
+        "ykykbyyyky",
+        "ykkkyykkky",
+        ".yyyyyyyy.",
+    ],
+    "React": [
+        "...c..c...",
+        ".cc....cc.",
+        "c..c..c..c",
+        ".c..ww..c.",
+        "..cwwwwc..",
+        ".c..ww..c.",
+        "c..c..c..c",
+        ".cc....cc.",
+        "...c..c...",
+        "..........",
+    ],
+    "Tailwind": [
+        "..........",
+        "...lcc....",
+        "..lcclcc..",
+        ".lccc..cc.",
+        "..........",
+        "..lcc.....",
+        ".lcclcc...",
+        "lccc..cc..",
+        "..........",
+        "..........",
+    ],
+    "Linux": [
+        "...kkkk...",
+        "..kdkkdk..",
+        "..kkyykk..",
+        "..kkwwkk..",
+        ".kwwwwwwk.",
+        ".kwwwwwwk.",
+        ".kwwwwwwk.",
+        "..kwwwwk..",
+        ".yyk..kyy.",
+        "yyy....yyy",
+    ],
+    "Docker": [
+        "....cc....",
+        "..cc..cc..",
+        ".cc.cc.cc.",
+        "..........",
+        "bbbbbbbb.b",
+        "bwbbbbbbbw",
+        "bbbbbbbbbb",
+        ".bbbbbbbb.",
+        "..bbbbbb..",
+        "..........",
+    ],
+    "Git": [
+        "....rr....",
+        "...rrrr...",
+        "..rrwrrr..",
+        ".rrrwwrrr.",
+        "rrrrwrrwrr",
+        "rrrrwrrwrr",
+        ".rrrwrrrr.",
+        "..rrwrrr..",
+        "...rrrr...",
+        "....rr....",
+    ],
+    "C++": [
+        "...bbbb...",
+        ".bblbbbbl.",
+        "bbwwbbbbbb",
+        "bwbbbwbwbb",
+        "bwbbwwwwwb",
+        "bwbbbwbwbb",
+        "bbwwbbbbbb",
+        ".bblbbbbl.",
+        "...bbbb...",
+        "..........",
+    ],
+    "Godot": [
+        ".bb.bb.bb.",
+        "bbbbbbbbbb",
+        "bllllllllb",
+        "blwwllwwlb",
+        "blwkllkwlb",
+        "bllllllllb",
+        "bllbbbbllb",
+        ".bbbbbbbb.",
+        "..bbbbbb..",
+        "..........",
+    ],
+    "SDL": [
+        "..........",
+        "..bbbbbb..",
+        ".bddddddbb",
+        "bdwddpddpb",
+        "bdwwdddddb",
+        "bdwddddpdb",
+        "bddddddddb",
+        "bb..bb..bb",
+        "b........b",
+        "..........",
+    ],
+}
+
+
+def render_pixel_icon(name: str, ox: float, oy: float) -> str:
+    """Render a 10x10 8-bit pixel-art icon with merged horizontal color runs."""
+    sprite = ICON_SPRITES.get(name)
+    palette = ICON_PALETTES.get(name)
+    if not sprite or not palette:
+        return ""
+    rects: list[str] = []
+    for y, row in enumerate(sprite):
+        x = 0
+        while x < len(row):
+            ch = row[x]
+            if ch == "." or ch not in palette:
+                x += 1
+                continue
+            run_start = x
+            while x < len(row) and row[x] == ch:
+                x += 1
+            w = x - run_start
+            rects.append(
+                f'<rect x="{ox + run_start:.1f}" y="{oy + y:.1f}" width="{w}" height="1" '
+                f'fill="{palette[ch]}" shape-rendering="crispEdges"/>'
+            )
+    return "".join(rects)
+
 
 def load_font_b64(filename: str) -> str:
     """Return base64 string of a cached WOFF2 font in scripts/fonts."""
@@ -208,8 +421,8 @@ def generate_profile_sheet_svg(
     weather: dict,
     today_iso: str,
 ) -> str:
-    """Generate unified minimalist 8-bit profile sheet (assets/profile_sheet.svg, 860x475)."""
-    w, h = 860, 475
+    """Generate unified minimalist 8-bit profile sheet (assets/profile_sheet.svg, 860x484)."""
+    w, h = 860, 484
     font_css = build_font_css(fonts_b64, include_vt=True, include_pix=True)
 
     projects = [
@@ -221,9 +434,10 @@ def generate_profile_sheet_svg(
     ]
 
     stack_rows = [
-        ["PHP", "Laravel", "PostgreSQL", "Python", "C++"],
+        ["PHP", "Laravel", "PostgreSQL", "Python"],
         ["TypeScript", "JS", "React", "Tailwind"],
-        ["Linux", "Docker", "Git", "Godot", "SDL"],
+        ["Linux", "Docker", "Git"],
+        ["C++", "Godot", "SDL"],
     ]
 
     proj_parts: list[str] = []
@@ -231,46 +445,47 @@ def generate_profile_sheet_svg(
     for name, tag, desc in projects:
         proj_parts.append(
             f'<text x="28" y="{py}" font-family="\'Pixelify Sans\', monospace" font-size="13" fill="#f8fafc">{escape(name)}</text>'
-            f'<text x="500" y="{py}" text-anchor="end" font-family="\'VT323\', monospace" font-size="15.5" fill="#7dd3fc">{escape(tag)}</text>'
+            f'<text x="494" y="{py}" text-anchor="end" font-family="\'VT323\', monospace" font-size="15.5" fill="#7dd3fc">{escape(tag)}</text>'
             f'<text x="28" y="{py + 16}" font-family="\'Pixelify Sans\', monospace" font-size="11.5" fill="#94a3b8">{escape(desc)}</text>'
         )
-        py += 42
+        py += 43
 
     stack_parts: list[str] = []
-    sy = 114
+    sy = 108
     for row in stack_rows:
-        sx = 542
+        sx = 532
         for item in row:
-            pw = max(32, len(item) * 7 + 14)
+            pw = max(46, round(len(item) * 6.8) + 24)
             stack_parts.append(
-                f'<rect x="{sx}" y="{sy}" width="{pw}" height="21" fill="#0d1420" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>'
-                f'<text x="{sx + pw / 2:.1f}" y="{sy + 14.5}" text-anchor="middle" font-family="\'Pixelify Sans\', monospace" font-size="11" fill="#e2e8f0">{escape(item)}</text>'
+                f'<rect x="{sx}" y="{sy}" width="{pw}" height="22" fill="#0d1420" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>'
+                f'{render_pixel_icon(item, sx + 6, sy + 6)}'
+                f'<text x="{sx + 20}" y="{sy + 15}" font-family="\'Pixelify Sans\', monospace" font-size="11" fill="#e2e8f0">{escape(item)}</text>'
             )
             sx += pw + 6
         sy += 27
 
     stats = [
-        (542, str(telemetry["public_repos"]), "repos", "#38bdf8"),
-        (642, str(telemetry["total_stars"]), "stars", "#a78bfa"),
-        (742, str(telemetry["followers"]), "followers", "#7dd3fc"),
+        (532, str(telemetry["public_repos"]), "repos", "#38bdf8"),
+        (634, str(telemetry["total_stars"]), "stars", "#a78bfa"),
+        (736, str(telemetry["followers"]), "followers", "#7dd3fc"),
     ]
     stat_parts = [
-        f'<text x="{sx}" y="274" font-family="\'VT323\', monospace" font-size="28" fill="{col}">{escape(val)}</text>'
-        f'<text x="{sx + len(val) * 13 + 6}" y="272" font-family="\'Pixelify Sans\', monospace" font-size="11" fill="#94a3b8">{escape(lbl)}</text>'
+        f'<text x="{sx}" y="282" font-family="\'VT323\', monospace" font-size="28" fill="{col}">{escape(val)}</text>'
+        f'<text x="{sx + len(val) * 13 + 6}" y="280" font-family="\'Pixelify Sans\', monospace" font-size="11" fill="#94a3b8">{escape(lbl)}</text>'
         for sx, val, lbl, col in stats
     ]
 
     lang_parts: list[str] = []
-    bar_x = 632
+    bar_x = 626
     segments = 15
     seg_w = 8
     seg_gap = 2
     for idx, (lang, pct) in enumerate(telemetry["languages"][:5]):
-        ly = 312 + idx * 23
+        ly = 318 + idx * 21
         lcol = LANGUAGE_COLORS.get(lang, "#38bdf8")
         filled = max(1, round((pct / 100.0) * segments))
         lang_parts.append(
-            f'<text x="542" y="{ly}" font-family="\'Pixelify Sans\', monospace" font-size="11.5" fill="#e2e8f0">{escape(lang)}</text>'
+            f'<text x="532" y="{ly}" font-family="\'Pixelify Sans\', monospace" font-size="11.5" fill="#e2e8f0">{escape(lang)}</text>'
         )
         for s in range(segments):
             fx = bar_x + s * (seg_w + seg_gap)
@@ -297,12 +512,11 @@ def generate_profile_sheet_svg(
 
   <!-- Top Header Strip -->
   <text x="28" y="45" font-family="'VT323', monospace" font-size="30" fill="#f8fafc">Rodrigo Mendes</text>
-  <text x="206" y="44" font-family="'VT323', monospace" font-size="20" fill="#38bdf8">@RDSM243</text>
-  <text x="{w - 28}" y="43" text-anchor="end" font-family="'Pixelify Sans', monospace" font-size="12" fill="#94a3b8">Full Stack Developer · Linux &amp; Game Dev · Pelotas, RS</text>
+  <text x="{w - 28}" y="43" text-anchor="end" font-family="'Pixelify Sans', monospace" font-size="12" fill="#94a3b8">Full Stack Developer · Game Dev · Pelotas, RS</text>
   <line x1="28" y1="64" x2="{w - 28}" y2="64" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
 
   <!-- Vertical column divider -->
-  <line x1="521" y1="80" x2="521" y2="{h - 22}" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <line x1="514" y1="80" x2="514" y2="{h - 22}" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
 
   <!-- Left Column: About -->
   <text x="28" y="96" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// about</text>
@@ -313,25 +527,25 @@ def generate_profile_sheet_svg(
   <text x="28" y="177" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Backend architecture, SQL performance, REST APIs &amp; Linux</text>
   <text x="28" y="195" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Hobbyist game dev (Godot, C++ / SDL) &amp; open-source tinkerer</text>
 
-  <line x1="28" y1="212" x2="500" y2="212" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <line x1="28" y1="212" x2="494" y2="212" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
 
   <!-- Left Column: Selected Projects -->
   <text x="28" y="232" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// selected projects</text>
   {"".join(proj_parts)}
 
   <!-- Right Column: Stack -->
-  <text x="542" y="96" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// stack</text>
+  <text x="532" y="96" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// stack</text>
   {"".join(stack_parts)}
 
-  <line x1="542" y1="212" x2="832" y2="212" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <line x1="532" y1="224" x2="832" y2="224" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
 
   <!-- Right Column: GitHub Telemetry -->
-  <text x="542" y="232" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// github telemetry</text>
+  <text x="532" y="244" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// github telemetry</text>
   {"".join(stat_parts)}
   {"".join(lang_parts)}
 
-  <line x1="542" y1="428" x2="832" y2="428" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
-  <text x="542" y="448" font-family="'VT323', monospace" font-size="15.5" fill="#64748b">{escape(sync_text)}</text>
+  <line x1="532" y1="436" x2="832" y2="436" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <text x="532" y="456" font-family="'VT323', monospace" font-size="15.5" fill="#64748b">{escape(sync_text)}</text>
 </svg>
 """
 
