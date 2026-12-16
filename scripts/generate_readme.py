@@ -9,10 +9,8 @@ import json
 import os
 import urllib.error
 import urllib.request
-from datetime import datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
-from zoneinfo import ZoneInfo
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 FONTS_DIR = Path(__file__).resolve().parent / "fonts"
@@ -20,28 +18,6 @@ ASSETS_DIR = ROOT_DIR / "assets"
 README_PATH = ROOT_DIR / "README.md"
 
 GITHUB_USERNAME = "RDSM243"
-PELOTAS_LAT = -31.7654
-PELOTAS_LON = -52.3376
-TIMEZONE = ZoneInfo("America/Sao_Paulo")
-
-WEATHER_LABELS = {
-    0: "clear",
-    1: "clear",
-    2: "partly cloudy",
-    3: "overcast",
-    45: "fog",
-    48: "fog",
-    51: "drizzle",
-    53: "drizzle",
-    55: "drizzle",
-    61: "light rain",
-    63: "rain",
-    65: "heavy rain",
-    80: "showers",
-    81: "showers",
-    82: "showers",
-    95: "storm",
-}
 
 LANGUAGE_COLORS = {
     "PHP": "#8b93d6",
@@ -71,10 +47,53 @@ FALLBACK_GITHUB = {
     ],
 }
 
-FALLBACK_WEATHER = {
-    "temp_c": 22,
-    "label": "coastal",
-}
+PROJECTS = [
+    {
+        "slug": "portfolio",
+        "name": "rsmendes.dev.br",
+        "tags": ["React", "Three.js"],
+        "desc": "Interactive portfolio with ASCII ocean & 3D room",
+        "url": "https://rsmendes.dev.br",
+        "accent": "#38bdf8",
+        "cta": "↗ site",
+    },
+    {
+        "slug": "youterm",
+        "name": "YouTerm",
+        "tags": ["TypeScript", "React"],
+        "desc": "Open-source Linux YouTube Music terminal player",
+        "url": "https://github.com/RDSM243/YouTerm",
+        "accent": "#4ade80",
+        "cta": "↗ repo",
+    },
+    {
+        "slug": "fallen_lobo",
+        "name": "fallen-lobo-driver",
+        "tags": ["Python", "PyQt6"],
+        "desc": "Linux userspace HID driver, CLI & GUI",
+        "url": "https://github.com/RDSM243/fallen-lobo-driver",
+        "accent": "#fbbf24",
+        "cta": "↗ repo",
+    },
+    {
+        "slug": "sdl",
+        "name": "SDL-2D-Game-Engine",
+        "tags": ["C++", "SDL"],
+        "desc": "Custom 2D game engine built from scratch",
+        "url": "https://github.com/RDSM243/SDL-2D-Game-Engine",
+        "accent": "#f472b6",
+        "cta": "↗ repo",
+    },
+    {
+        "slug": "noctalia",
+        "name": "Noctalia Plugins",
+        "tags": ["Luau"],
+        "desc": "Quick Alarm & Wallpaper Brightness plugins",
+        "url": "https://github.com/RDSM243/community-plugins",
+        "accent": "#a78bfa",
+        "cta": "↗ repo",
+    },
+]
 
 ICON_PALETTES = {
     "PHP": {"a": "#4f5b93", "b": "#777bb4", "w": "#f8fafc"},
@@ -317,18 +336,6 @@ def build_font_css(fonts_b64: dict[str, str], include_vt: bool = True, include_p
     return "\n".join(rules)
 
 
-def get_southern_hemisphere_season(now: datetime) -> str:
-    """Compute Southern Hemisphere astronomical season for Pelotas-RS."""
-    md = (now.month, now.day)
-    if md >= (12, 21) or md <= (3, 20):
-        return "summer"
-    if (3, 21) <= md <= (6, 20):
-        return "autumn"
-    if (6, 21) <= md <= (9, 22):
-        return "winter"
-    return "spring"
-
-
 def fetch_json(url: str, headers: dict[str, str] | None = None, timeout: int = 8) -> dict | list:
     """Fetch JSON from URL with optional headers."""
     req_headers = {"User-Agent": "RDSM243-Profile-Generator/2.1"}
@@ -337,26 +344,6 @@ def fetch_json(url: str, headers: dict[str, str] | None = None, timeout: int = 8
     req = urllib.request.Request(url, headers=req_headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
-
-
-def fetch_weather(offline: bool) -> dict:
-    """Fetch live weather for Pelotas-RS from Open-Meteo or return fallback."""
-    if offline:
-        return dict(FALLBACK_WEATHER)
-    url = (
-        f"https://api.open-meteo.com/v1/forecast?"
-        f"latitude={PELOTAS_LAT}&longitude={PELOTAS_LON}"
-        f"&current=temperature_2m,weather_code"
-    )
-    try:
-        data = fetch_json(url, timeout=8)
-        current = data.get("current", {})
-        temp = round(float(current.get("temperature_2m", FALLBACK_WEATHER["temp_c"])))
-        code = int(current.get("weather_code", 0))
-        label = WEATHER_LABELS.get(code, "coastal")
-        return {"temp_c": temp, "label": label}
-    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError):
-        return dict(FALLBACK_WEATHER)
 
 
 def fetch_github_telemetry(offline: bool) -> dict:
@@ -414,24 +401,10 @@ def fetch_github_telemetry(offline: bool) -> dict:
         return dict(FALLBACK_GITHUB)
 
 
-def generate_profile_sheet_svg(
-    fonts_b64: dict[str, str],
-    telemetry: dict,
-    live_season: str,
-    weather: dict,
-    today_iso: str,
-) -> str:
-    """Generate unified minimalist 8-bit profile sheet (assets/profile_sheet.svg, 860x484)."""
-    w, h = 860, 484
+def generate_profile_sheet_svg(fonts_b64: dict[str, str]) -> str:
+    """Generate top 8-bit About & Stack sheet (assets/profile_sheet.svg, 860x236)."""
+    w, h = 860, 236
     font_css = build_font_css(fonts_b64, include_vt=True, include_pix=True)
-
-    projects = [
-        ("rsmendes.dev.br", "React · Three.js", "Interactive portfolio with ASCII ocean & 3D room"),
-        ("YouTerm", "TypeScript · React", "Open-source Linux YouTube Music terminal player"),
-        ("fallen-lobo-driver", "Python · PyQt6", "Linux userspace HID driver, CLI & GUI"),
-        ("SDL-2D-Game-Engine", "C++ · SDL", "Custom 2D game engine built from scratch"),
-        ("Noctalia Plugins", "QML · Linux", "Quick Alarm & Wallpaper Brightness plugins"),
-    ]
 
     stack_rows = [
         ["PHP", "Laravel", "PostgreSQL", "Python"],
@@ -439,16 +412,6 @@ def generate_profile_sheet_svg(
         ["Linux", "Docker", "Git"],
         ["C++", "Godot", "SDL"],
     ]
-
-    proj_parts: list[str] = []
-    py = 250
-    for name, tag, desc in projects:
-        proj_parts.append(
-            f'<text x="28" y="{py}" font-family="\'Pixelify Sans\', monospace" font-size="13" fill="#f8fafc">{escape(name)}</text>'
-            f'<text x="494" y="{py}" text-anchor="end" font-family="\'VT323\', monospace" font-size="15.5" fill="#7dd3fc">{escape(tag)}</text>'
-            f'<text x="28" y="{py + 16}" font-family="\'Pixelify Sans\', monospace" font-size="11.5" fill="#94a3b8">{escape(desc)}</text>'
-        )
-        py += 43
 
     stack_parts: list[str] = []
     sy = 108
@@ -464,42 +427,7 @@ def generate_profile_sheet_svg(
             sx += pw + 6
         sy += 27
 
-    stats = [
-        (532, str(telemetry["public_repos"]), "repos", "#38bdf8"),
-        (634, str(telemetry["total_stars"]), "stars", "#a78bfa"),
-        (736, str(telemetry["followers"]), "followers", "#7dd3fc"),
-    ]
-    stat_parts = [
-        f'<text x="{sx}" y="282" font-family="\'VT323\', monospace" font-size="28" fill="{col}">{escape(val)}</text>'
-        f'<text x="{sx + len(val) * 13 + 6}" y="280" font-family="\'Pixelify Sans\', monospace" font-size="11" fill="#94a3b8">{escape(lbl)}</text>'
-        for sx, val, lbl, col in stats
-    ]
-
-    lang_parts: list[str] = []
-    bar_x = 626
-    segments = 15
-    seg_w = 8
-    seg_gap = 2
-    for idx, (lang, pct) in enumerate(telemetry["languages"][:5]):
-        ly = 318 + idx * 21
-        lcol = LANGUAGE_COLORS.get(lang, "#38bdf8")
-        filled = max(1, round((pct / 100.0) * segments))
-        lang_parts.append(
-            f'<text x="532" y="{ly}" font-family="\'Pixelify Sans\', monospace" font-size="11.5" fill="#e2e8f0">{escape(lang)}</text>'
-        )
-        for s in range(segments):
-            fx = bar_x + s * (seg_w + seg_gap)
-            fill = lcol if s < filled else "#131c2b"
-            lang_parts.append(
-                f'<rect x="{fx}" y="{ly - 7}" width="{seg_w}" height="6" fill="{fill}" shape-rendering="crispEdges"/>'
-            )
-        lang_parts.append(
-            f'<text x="832" y="{ly}" text-anchor="end" font-family="\'VT323\', monospace" font-size="15.5" fill="#94a3b8">{pct}%</text>'
-        )
-
-    sync_text = f"live · pelotas-rs {weather['temp_c']}°C · {live_season} · {today_iso}"
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Rodrigo Mendes - Unified 8-Bit Profile Sheet">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Rodrigo Mendes - About and Tech Stack">
   <defs>
     <style>{font_css}</style>
   </defs>
@@ -516,36 +444,114 @@ def generate_profile_sheet_svg(
   <line x1="28" y1="64" x2="{w - 28}" y2="64" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
 
   <!-- Vertical column divider -->
-  <line x1="514" y1="80" x2="514" y2="{h - 22}" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <line x1="514" y1="80" x2="514" y2="216" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
 
   <!-- Left Column: About -->
   <text x="28" y="96" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// about</text>
   <text x="28" y="118" font-family="'Pixelify Sans', monospace" font-size="12" fill="#e2e8f0">Full Stack Developer at COINPEL, building public and internal</text>
   <text x="28" y="135" font-family="'Pixelify Sans', monospace" font-size="12" fill="#e2e8f0">municipal web systems with PHP, Laravel, PostgreSQL, JS &amp; Docker.</text>
 
-  <text x="28" y="159" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Studying ADS @ Unisinos &amp; Computer Science @ UFPel</text>
-  <text x="28" y="177" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Backend architecture, SQL performance, REST APIs &amp; Linux</text>
-  <text x="28" y="195" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Hobbyist game dev (Godot, C++ / SDL) &amp; open-source tinkerer</text>
-
-  <line x1="28" y1="212" x2="494" y2="212" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
-
-  <!-- Left Column: Selected Projects -->
-  <text x="28" y="232" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// selected projects</text>
-  {"".join(proj_parts)}
+  <text x="28" y="161" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Studying ADS @ Unisinos &amp; Computer Science @ UFPel</text>
+  <text x="28" y="181" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Backend architecture, SQL performance, REST APIs &amp; Linux</text>
+  <text x="28" y="201" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Hobbyist game dev (Godot, C++ / SDL) &amp; open-source tinkerer</text>
 
   <!-- Right Column: Stack -->
   <text x="532" y="96" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// stack</text>
   {"".join(stack_parts)}
+</svg>
+"""
 
-  <line x1="532" y1="224" x2="832" y2="224" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
 
-  <!-- Right Column: GitHub Telemetry -->
-  <text x="532" y="244" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// github telemetry</text>
+def generate_projects_header_svg(fonts_b64: dict[str, str]) -> str:
+    """Generate Selected Projects section header SVG (860x36)."""
+    w, h = 860, 36
+    font_css = build_font_css(fonts_b64, include_vt=True, include_pix=False)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Selected Projects">
+  <defs><style>{font_css}</style></defs>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" fill="#090d14" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="0" y="0" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
+  <rect x="{w - 4}" y="0" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
+  <text x="28" y="23" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// selected projects</text>
+  <text x="832" y="22" text-anchor="end" font-family="'VT323', monospace" font-size="15" fill="#64748b">click any project to open ↗</text>
+</svg>
+"""
+
+
+def generate_project_card_svg(project: dict, fonts_b64: dict[str, str]) -> str:
+    """Generate a full-width clickable 8-bit project card SVG (860x54)."""
+    w, h = 860, 54
+    font_css = build_font_css(fonts_b64, include_vt=True, include_pix=True)
+    accent = project["accent"]
+    tag_text = " · ".join(project["tags"])
+    aria = f"{project['name']} — {project['desc']}"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(aria)}">
+  <defs><style>{font_css}</style></defs>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" fill="#090d14" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="0" y="0" width="3" height="{h}" fill="{accent}" shape-rendering="crispEdges"/>
+  <text x="28" y="23" font-family="'Pixelify Sans', monospace" font-size="13.5" fill="#f8fafc">{escape(project['name'])}</text>
+  <text x="28" y="40" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#94a3b8">{escape(project['desc'])}</text>
+  <text x="730" y="32" text-anchor="end" font-family="'VT323', monospace" font-size="16" fill="#7dd3fc">{escape(tag_text)}</text>
+  <rect x="748" y="14" width="84" height="26" fill="#0d1420" stroke="{accent}" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="754" y="25" width="3" height="3" fill="{accent}" shape-rendering="crispEdges"/>
+  <text x="794" y="31" text-anchor="middle" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#f8fafc">{escape(project['cta'])}</text>
+</svg>
+"""
+
+
+def generate_telemetry_sheet_svg(fonts_b64: dict[str, str], telemetry: dict) -> str:
+    """Generate GitHub Telemetry & Top Languages 8-bit sheet (860x154)."""
+    w, h = 860, 154
+    font_css = build_font_css(fonts_b64, include_vt=True, include_pix=True)
+
+    stats = [
+        (28, str(telemetry["public_repos"]), "repos", "#38bdf8"),
+        (137, str(telemetry["total_stars"]), "stars", "#a78bfa"),
+        (246, str(telemetry["followers"]), "followers", "#7dd3fc"),
+    ]
+    stat_parts = [
+        f'<rect x="{sx}" y="52" width="100" height="74" fill="#0d1420" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>'
+        f'<text x="{sx + 50}" y="88" text-anchor="middle" font-family="\'VT323\', monospace" font-size="28" fill="{col}">{escape(val)}</text>'
+        f'<text x="{sx + 50}" y="108" text-anchor="middle" font-family="\'Pixelify Sans\', monospace" font-size="11" fill="#94a3b8">{escape(lbl)}</text>'
+        for sx, val, lbl, col in stats
+    ]
+
+    lang_parts: list[str] = []
+    bar_x = 496
+    segments = 24
+    seg_w = 10
+    seg_gap = 2
+    for idx, (lang, pct) in enumerate(telemetry["languages"][:5]):
+        ly = 56 + idx * 20
+        lcol = LANGUAGE_COLORS.get(lang, "#38bdf8")
+        filled = max(1, round((pct / 100.0) * segments))
+        lang_parts.append(
+            f'<text x="396" y="{ly}" font-family="\'Pixelify Sans\', monospace" font-size="11.5" fill="#e2e8f0">{escape(lang)}</text>'
+        )
+        for s in range(segments):
+            fx = bar_x + s * (seg_w + seg_gap)
+            fill = lcol if s < filled else "#131c2b"
+            lang_parts.append(
+                f'<rect x="{fx}" y="{ly - 7}" width="{seg_w}" height="6" fill="{fill}" shape-rendering="crispEdges"/>'
+            )
+        lang_parts.append(
+            f'<text x="832" y="{ly}" text-anchor="end" font-family="\'VT323\', monospace" font-size="15.5" fill="#94a3b8">{pct}%</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Telemetry and Top Languages">
+  <defs><style>{font_css}</style></defs>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" fill="#090d14" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="0" y="0" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
+  <rect x="{w - 4}" y="0" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
+  <rect x="0" y="{h - 4}" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
+  <rect x="{w - 4}" y="{h - 4}" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
+
+  <text x="28" y="30" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// github telemetry</text>
   {"".join(stat_parts)}
-  {"".join(lang_parts)}
 
-  <line x1="532" y1="436" x2="832" y2="436" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
-  <text x="532" y="456" font-family="'VT323', monospace" font-size="15.5" fill="#64748b">{escape(sync_text)}</text>
+  <line x1="372" y1="20" x2="372" y2="134" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+
+  <text x="396" y="30" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// top languages</text>
+  {"".join(lang_parts)}
 </svg>
 """
 
@@ -569,24 +575,33 @@ def generate_button_svg(
 """
 
 
-def build_readme_markdown(telemetry: dict, live_season: str, weather: dict) -> str:
-    """Assemble minimalist README.md with animated WebP Hero, unified sheet, and links."""
+def build_readme_markdown(telemetry: dict) -> str:
+    """Assemble minimalist README.md with animated WebP Hero, clickable cards, and telemetry."""
     lang_summary = ", ".join(f"{name} ({pct}%)" for name, pct in telemetry["languages"][:5])
+    project_links = "<br/>\n".join(
+        f'  <a href="{p["url"]}"><img src="assets/proj_{p["slug"]}.svg" alt="{escape(p["name"])} — {escape(p["desc"])}" width="860" /></a>'
+        for p in PROJECTS
+    )
+    project_bullets = "\n".join(
+        f"- [{p['name']}]({p['url']}) — {p['desc']} ({', '.join(f'`{t}`' for t in p['tags'])})"
+        for p in PROJECTS
+    )
     return f"""<div align="center">
   <img src="assets/hero_seasons.webp" alt="RDSM243 - Rodrigo Mendes | 4-Season Coastal ASCII Shader" width="860" />
 </div>
 
 <div align="center">
-  <img src="assets/profile_sheet.svg" alt="Rodrigo Mendes - About, Tech Stack, Selected Projects and GitHub Telemetry" width="860" />
+  <img src="assets/profile_sheet.svg" alt="Rodrigo Mendes - About and Tech Stack" width="860" />
 </div>
 
-<p align="center">
-  <a href="https://rsmendes.dev.br"><img src="assets/btn_proj_portfolio.svg" alt="Open rsmendes.dev.br" /></a>
-  <a href="https://github.com/RDSM243/YouTerm"><img src="assets/btn_proj_youterm.svg" alt="Open YouTerm repository" /></a>
-  <a href="https://github.com/RDSM243/fallen-lobo-driver"><img src="assets/btn_proj_fallen_lobo.svg" alt="Open fallen-lobo-driver repository" /></a>
-  <a href="https://github.com/RDSM243/SDL-2D-Game-Engine"><img src="assets/btn_proj_sdl.svg" alt="Open SDL-2D-Game-Engine repository" /></a>
-  <a href="https://github.com/RDSM243/community-plugins"><img src="assets/btn_proj_noctalia.svg" alt="Open Noctalia Plugins repository" /></a>
-</p>
+<div align="center">
+  <a href="https://github.com/RDSM243?tab=repositories"><img src="assets/projects_header.svg" alt="Selected Projects" width="860" /></a><br/>
+{project_links}
+</div>
+
+<div align="center">
+  <a href="https://github.com/RDSM243?tab=repositories"><img src="assets/telemetry_sheet.svg" alt="GitHub Telemetry and Top Languages" width="860" /></a>
+</div>
 
 <p align="center">
   <a href="https://rsmendes.dev.br"><img src="assets/btn_link_portfolio.svg" alt="Portfolio rsmendes.dev.br" /></a>
@@ -598,23 +613,19 @@ def build_readme_markdown(telemetry: dict, live_season: str, weather: dict) -> s
 <details>
 <summary>Plain-text &amp; accessible version</summary>
 
-### Rodrigo Mendes (`RDSM243`)
-**Full Stack Software Developer · Linux & Game Dev**
-Location: Pelotas, RS, Brazil (Live telemetry: {live_season.title()}, {weather['temp_c']}°C {weather['label']})
+### Rodrigo Mendes
+**Full Stack Software Developer · Game Dev**
+Location: Pelotas, RS, Brazil
 
 - Full Stack Developer at **COINPEL**, building public and internal municipal web systems with **PHP, Laravel, PostgreSQL, JavaScript, and Docker**.
 - Studying **Systems Analysis and Development** at **Unisinos** and **Computer Science** at **UFPel**.
-- Focused on backend architecture, SQL performance, REST APIs, Linux/Wayland tooling, and hobbyist game development (**Godot**, **C++ / SDL**).
+- Focused on backend architecture, SQL performance, REST APIs, and hobbyist game development (**Godot**, **C++ / SDL**).
 
 #### Tech Stack
 PHP, Laravel, PostgreSQL, Python, C++, TypeScript, JavaScript, React, Tailwind CSS, Linux, Docker, Git, Godot, SDL
 
 #### Selected Projects
-- [rsmendes.dev.br](https://rsmendes.dev.br) — Interactive portfolio with ASCII ocean & 3D room (`React`, `Three.js`)
-- [YouTerm](https://github.com/RDSM243/YouTerm) — Open-source Linux YouTube Music terminal player (`TypeScript`, `React`)
-- [fallen-lobo-driver](https://github.com/RDSM243/fallen-lobo-driver) — Linux userspace HID driver, CLI & GUI (`Python`, `PyQt6`)
-- [SDL-2D-Game-Engine](https://github.com/RDSM243/SDL-2D-Game-Engine) — Custom 2D game engine built from scratch (`C++`, `SDL`)
-- [Noctalia Plugins](https://github.com/RDSM243/community-plugins) — Quick Alarm & Wallpaper Brightness plugins (`QML`, `Linux`)
+{project_bullets}
 
 #### Telemetry & Contact
 - Public Repos: **{telemetry['public_repos']}** | Total Stars: **{telemetry['total_stars']}** | Followers: **{telemetry['followers']}**
@@ -626,22 +637,14 @@ PHP, Laravel, PostgreSQL, Python, C++, TypeScript, JavaScript, React, Tailwind C
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate slim 8-bit SVG profile sheet & README.")
+    parser = argparse.ArgumentParser(description="Generate slim 8-bit SVG profile sheets & README.")
     parser.add_argument("--offline", action="store_true", help="Skip external API calls and use defaults.")
-    parser.add_argument(
-        "--season",
-        choices=("spring", "summer", "autumn", "winter"),
-        help="Override Pelotas-RS live season for testing.",
-    )
     args = parser.parse_args()
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for old_svg in ASSETS_DIR.glob("*.svg"):
         old_svg.unlink()
 
-    now = datetime.now(TIMEZONE)
-    live_season = args.season or get_southern_hemisphere_season(now)
-    weather = fetch_weather(args.offline)
     telemetry = fetch_github_telemetry(args.offline)
 
     fonts_b64 = {
@@ -650,25 +653,22 @@ def main() -> None:
     }
 
     outputs: dict[str, str] = {
-        "profile_sheet.svg": generate_profile_sheet_svg(
-            fonts_b64, telemetry, live_season, weather, now.strftime("%Y-%m-%d")
-        ),
-        "btn_proj_portfolio.svg": generate_button_svg(166, 28, "↗ rsmendes.dev", "#38bdf8", fonts_b64, "Portfolio"),
-        "btn_proj_youterm.svg": generate_button_svg(166, 28, "↗ YouTerm", "#4ade80", fonts_b64, "YouTerm"),
-        "btn_proj_fallen_lobo.svg": generate_button_svg(166, 28, "↗ fallen-lobo", "#fbbf24", fonts_b64, "fallen-lobo-driver"),
-        "btn_proj_sdl.svg": generate_button_svg(166, 28, "↗ SDL Engine", "#f472b6", fonts_b64, "SDL-2D-Game-Engine"),
-        "btn_proj_noctalia.svg": generate_button_svg(166, 28, "↗ Noctalia", "#a78bfa", fonts_b64, "Noctalia Plugins"),
+        "profile_sheet.svg": generate_profile_sheet_svg(fonts_b64),
+        "projects_header.svg": generate_projects_header_svg(fonts_b64),
+        "telemetry_sheet.svg": generate_telemetry_sheet_svg(fonts_b64, telemetry),
         "btn_link_portfolio.svg": generate_button_svg(208, 30, "· Portfolio", "#38bdf8", fonts_b64, "Portfolio"),
         "btn_link_linkedin.svg": generate_button_svg(208, 30, "· LinkedIn", "#7dd3fc", fonts_b64, "LinkedIn"),
         "btn_link_email.svg": generate_button_svg(208, 30, "· Email", "#f472b6", fonts_b64, "Email"),
         "btn_link_github.svg": generate_button_svg(208, 30, "· All Repositories", "#a78bfa", fonts_b64, "All GitHub Repositories"),
     }
+    for project in PROJECTS:
+        outputs[f"proj_{project['slug']}.svg"] = generate_project_card_svg(project, fonts_b64)
 
     for filename, content in outputs.items():
         (ASSETS_DIR / filename).write_text(content, encoding="utf-8")
 
-    README_PATH.write_text(build_readme_markdown(telemetry, live_season, weather), encoding="utf-8")
-    print(f"Generated {len(outputs)} SVGs and README.md (season={live_season}, offline={args.offline}).")
+    README_PATH.write_text(build_readme_markdown(telemetry), encoding="utf-8")
+    print(f"Generated {len(outputs)} SVGs and README.md (offline={args.offline}).")
 
 
 if __name__ == "__main__":
