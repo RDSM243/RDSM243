@@ -38,7 +38,7 @@
 Location: Pelotas, RS, Brazil
 
 - Full Stack Developer at **COINPEL**, building public and internal municipal web systems with **PHP, Laravel, PostgreSQL, JavaScript, and Docker**.
-- Studying **Systems Analysis and Development** at **Unisinos** and **Computer Science** at **UFPel**.
+- Studying **Systems Analysis and Development** at **Unisinos**.
 - Focused on backend architecture, SQL performance, REST APIs, and hobbyist game development (**Godot**, **C++ / SDL**).
 
 #### Tech Stack

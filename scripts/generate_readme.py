@@ -103,6 +103,7 @@ SOCIAL_LINKS = [
         "subtitle": "rsmendes.dev.br",
         "url": "https://rsmendes.dev.br",
         "icon": "SocialPortfolio",
+        "icon_scale": 1,
         "accent": "#38bdf8",
         "sub_color": "#7dd3fc",
         "alt": "Portfolio - rsmendes.dev.br",
@@ -160,7 +161,7 @@ ICON_PALETTES = {
     "Cloudflare": {"o": "#f38020", "y": "#faad3f"},
     "Raylib": {"w": "#f8fafc", "k": "#0f172a"},
     "Lua": {"b": "#2563eb", "w": "#f8fafc"},
-    "SocialPortfolio": {"c": "#38bdf8", "d": "#0f2942", "w": "#e0f2fe"},
+    "SocialPortfolio": {"w": "#f8fafc", "s": "#cbd5e1"},
     "SocialLinkedIn": {"b": "#1d6fb8", "w": "#f8fafc"},
     "SocialEmail": {"p": "#f472b6", "d": "#1e1629", "w": "#fbcfe8"},
     "SocialGitHub": {"l": "#ede9fe", "p": "#a78bfa"},
@@ -372,16 +373,25 @@ ICON_SPRITES = {
         "..........",
     ],
     "SocialPortfolio": [
-        "..cccccc..",
-        ".cwlccddc.",
-        "cwccddccdc",
-        "cdccddccdc",
-        "cccccccccc",
-        "cccccccccc",
-        "cdccddccdc",
-        "cdccddccdc",
-        ".cddccddc.",
-        "..cccccc..",
+        "wwwwwwwwwwwww.......",
+        ".wwwwwwwwwwwwwww....",
+        "..ww..........www...",
+        "...ww...........ww..",
+        "w...ww...........ww.",
+        "ww...ww..........ww.",
+        "www...ww.........ww.",
+        "ww.ww..ww........ww.",
+        "ww..ww..ww.......ww.",
+        "ww...ww..ww.....ww..",
+        "ww....ww..ww...www..",
+        "ww.....ww..wwwwww...",
+        "ww......ww..wwww....",
+        "ww.......ww..ww.....",
+        "ww........ww..ww....",
+        "ww.........ww..ww...",
+        "ww..........ww..ww..",
+        "ww...........ww..ww.",
+        "ww............ww..ww",
     ],
     "SocialLinkedIn": [
         ".bbbbbbbb.",
@@ -605,7 +615,7 @@ def generate_about_stack_svg(fonts_b64: dict[str, str]) -> str:
   <text x="28" y="56" font-family="'Pixelify Sans', monospace" font-size="12" fill="#e2e8f0">Full Stack Developer at COINPEL, building public and internal</text>
   <text x="28" y="73" font-family="'Pixelify Sans', monospace" font-size="12" fill="#e2e8f0">municipal web systems with PHP, Laravel, PostgreSQL, JS &amp; Docker.</text>
 
-  <text x="28" y="99" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Studying ADS @ Unisinos &amp; Computer Science @ UFPel</text>
+  <text x="28" y="99" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Studying Systems Analysis &amp; Development @ Unisinos</text>
   <text x="28" y="119" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Backend architecture, SQL performance, REST APIs &amp; Linux</text>
   <text x="28" y="139" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Hobbyist game dev (Godot, C++ / SDL) &amp; open-source tinkerer</text>
 
@@ -723,7 +733,7 @@ def generate_social_button_svg(link: dict, fonts_b64: dict[str, str]) -> str:
   <rect x="0" y="{h - 3}" width="3" height="3" fill="{accent}" shape-rendering="crispEdges"/>
   <rect x="{w - 3}" y="{h - 3}" width="3" height="3" fill="{accent}" shape-rendering="crispEdges"/>
   <rect x="10" y="9" width="28" height="28" fill="#0d1420" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
-  {render_pixel_icon(link["icon"], 14, 13, scale=2)}
+  {render_pixel_icon(link["icon"], 14, 14 if link.get("icon_scale", 2) == 1 else 13, scale=link.get("icon_scale", 2))}
   <text x="46" y="21" font-family="'Pixelify Sans', monospace" font-size="12.5" fill="#f8fafc">{escape(link['title'])}</text>
   <text x="46" y="36" font-family="'VT323', monospace" font-size="14.5" fill="{link['sub_color']}">{escape(link['subtitle'])}</text>
   <text x="{w - 12}" y="21" text-anchor="end" font-family="'Pixelify Sans', monospace" font-size="11" fill="{accent}">↗</text>
@@ -779,7 +789,7 @@ def build_readme_markdown(telemetry: dict) -> str:
 Location: Pelotas, RS, Brazil
 
 - Full Stack Developer at **COINPEL**, building public and internal municipal web systems with **PHP, Laravel, PostgreSQL, JavaScript, and Docker**.
-- Studying **Systems Analysis and Development** at **Unisinos** and **Computer Science** at **UFPel**.
+- Studying **Systems Analysis and Development** at **Unisinos**.
 - Focused on backend architecture, SQL performance, REST APIs, and hobbyist game development (**Godot**, **C++ / SDL**).
 
 #### Tech Stack
