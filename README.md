@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/hero_seasons.svg" alt="RDSM243 - Rodrigo Mendes | 4-Season Coastal Lighthouse ASCII Hero" width="860" />
+  <img src="assets/hero_seasons.webp" alt="RDSM243 - Rodrigo Mendes | 4-Season Coastal ASCII Shader" width="860" />
 </div>
 
 <div align="center">
@@ -26,7 +26,7 @@
 
 ### Rodrigo Mendes (`RDSM243`)
 **Full Stack Software Developer · Linux & Game Dev**
-Location: Pelotas, RS, Brazil (Live telemetry: Spring, 29°C clear)
+Location: Pelotas, RS, Brazil (Live telemetry: Spring, 30°C clear)
 
 - Full Stack Developer at **COINPEL**, building public and internal municipal web systems with **PHP, Laravel, PostgreSQL, JavaScript, and Docker**.
 - Studying **Systems Analysis and Development** at **Unisinos** and **Computer Science** at **UFPel**.
