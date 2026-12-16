@@ -3,7 +3,18 @@
 </div>
 
 <div align="center">
-  <img src="assets/profile_sheet.svg" alt="Rodrigo Mendes - About and Tech Stack" width="860" />
+  <img src="assets/header_banner.svg" alt="Rodrigo Mendes - Full Stack Developer &amp; Game Dev" width="860" />
+</div>
+
+<p align="center">
+  <a href="https://rsmendes.dev.br"><img src="assets/social_portfolio.svg" alt="Portfolio - rsmendes.dev.br" /></a>
+  <a href="https://www.linkedin.com/in/rsmendes-dev/"><img src="assets/social_linkedin.svg" alt="LinkedIn - /in/rsmendes-dev" /></a>
+  <a href="mailto:contato@rsmendes.dev.br"><img src="assets/social_email.svg" alt="Email - contato@rsmendes.dev.br" /></a>
+  <a href="https://github.com/RDSM243?tab=repositories"><img src="assets/social_github.svg" alt="GitHub - All Repositories" /></a>
+</p>
+
+<div align="center">
+  <img src="assets/about_stack.svg" alt="About Rodrigo Mendes and Tech Stack" width="860" />
 </div>
 
 <div align="center">
@@ -18,13 +29,6 @@
 <div align="center">
   <a href="https://github.com/RDSM243?tab=repositories"><img src="assets/telemetry_sheet.svg" alt="GitHub Telemetry and Top Languages" width="860" /></a>
 </div>
-
-<p align="center">
-  <a href="https://rsmendes.dev.br"><img src="assets/btn_link_portfolio.svg" alt="Portfolio rsmendes.dev.br" /></a>
-  <a href="https://www.linkedin.com/in/rsmendes-dev/"><img src="assets/btn_link_linkedin.svg" alt="LinkedIn" /></a>
-  <a href="mailto:contato@rsmendes.dev.br"><img src="assets/btn_link_email.svg" alt="Email contato@rsmendes.dev.br" /></a>
-  <a href="https://github.com/RDSM243?tab=repositories"><img src="assets/btn_link_github.svg" alt="All GitHub Repositories" /></a>
-</p>
 
 <details>
 <summary>Plain-text &amp; accessible version</summary>

@@ -95,6 +95,53 @@ PROJECTS = [
     },
 ]
 
+SOCIAL_LINKS = [
+    {
+        "slug": "portfolio",
+        "width": 192,
+        "title": "Portfolio",
+        "subtitle": "rsmendes.dev.br",
+        "url": "https://rsmendes.dev.br",
+        "icon": "SocialPortfolio",
+        "accent": "#38bdf8",
+        "sub_color": "#7dd3fc",
+        "alt": "Portfolio - rsmendes.dev.br",
+    },
+    {
+        "slug": "linkedin",
+        "width": 192,
+        "title": "LinkedIn",
+        "subtitle": "/in/rsmendes-dev",
+        "url": "https://www.linkedin.com/in/rsmendes-dev/",
+        "icon": "SocialLinkedIn",
+        "accent": "#60a5fa",
+        "sub_color": "#93c5fd",
+        "alt": "LinkedIn - /in/rsmendes-dev",
+    },
+    {
+        "slug": "email",
+        "width": 258,
+        "title": "Email",
+        "subtitle": "contato@rsmendes.dev.br",
+        "url": "mailto:contato@rsmendes.dev.br",
+        "icon": "SocialEmail",
+        "accent": "#f472b6",
+        "sub_color": "#f9a8d4",
+        "alt": "Email - contato@rsmendes.dev.br",
+    },
+    {
+        "slug": "github",
+        "width": 192,
+        "title": "GitHub",
+        "subtitle": "All Repositories",
+        "url": "https://github.com/RDSM243?tab=repositories",
+        "icon": "SocialGitHub",
+        "accent": "#a78bfa",
+        "sub_color": "#c4b5fd",
+        "alt": "GitHub - All Repositories",
+    },
+]
+
 ICON_PALETTES = {
     "PHP": {"a": "#4f5b93", "b": "#777bb4", "w": "#f8fafc"},
     "Laravel": {"r": "#ff2d20", "l": "#ff6b61"},
@@ -110,6 +157,10 @@ ICON_PALETTES = {
     "C++": {"b": "#00599c", "l": "#659ad2", "w": "#ffffff"},
     "Godot": {"b": "#478cbf", "l": "#7dd3fc", "w": "#ffffff", "k": "#0f172a"},
     "SDL": {"b": "#60a5fa", "d": "#1e3a8a", "p": "#f472b6", "w": "#e2e8f0"},
+    "SocialPortfolio": {"c": "#38bdf8", "d": "#0f2942", "w": "#e0f2fe"},
+    "SocialLinkedIn": {"b": "#1d6fb8", "w": "#f8fafc"},
+    "SocialEmail": {"p": "#f472b6", "d": "#1e1629", "w": "#fbcfe8"},
+    "SocialGitHub": {"l": "#ede9fe", "p": "#a78bfa"},
 }
 
 ICON_SPRITES = {
@@ -281,10 +332,58 @@ ICON_SPRITES = {
         "b........b",
         "..........",
     ],
+    "SocialPortfolio": [
+        "..cccccc..",
+        ".cwlccddc.",
+        "cwccddccdc",
+        "cdccddccdc",
+        "cccccccccc",
+        "cccccccccc",
+        "cdccddccdc",
+        "cdccddccdc",
+        ".cddccddc.",
+        "..cccccc..",
+    ],
+    "SocialLinkedIn": [
+        ".bbbbbbbb.",
+        "bbwbbbbbbb",
+        "bbbbbbbbbb",
+        "bbwbbwwwbb",
+        "bbwbbwbbwb",
+        "bbwbbwbbwb",
+        "bbwbbwbbwb",
+        "bbwbbwbbwb",
+        "bbbbbbbbbb",
+        ".bbbbbbbb.",
+    ],
+    "SocialEmail": [
+        "..........",
+        "pppppppppp",
+        "pwddddddwp",
+        "pdwddddwdp",
+        "pddwddwddp",
+        "pdddwwdddp",
+        "pddddddddp",
+        "pddddddddp",
+        "pppppppppp",
+        "..........",
+    ],
+    "SocialGitHub": [
+        "..ll..ll..",
+        ".llllllll.",
+        "llllllllll",
+        "llllllllll",
+        "llllllllll",
+        ".llllllll.",
+        "..llllll..",
+        "p..llll...",
+        ".ppplll...",
+        "...l..l...",
+    ],
 }
 
 
-def render_pixel_icon(name: str, ox: float, oy: float) -> str:
+def render_pixel_icon(name: str, ox: float, oy: float, scale: int = 1) -> str:
     """Render a 10x10 8-bit pixel-art icon with merged horizontal color runs."""
     sprite = ICON_SPRITES.get(name)
     palette = ICON_PALETTES.get(name)
@@ -303,7 +402,7 @@ def render_pixel_icon(name: str, ox: float, oy: float) -> str:
                 x += 1
             w = x - run_start
             rects.append(
-                f'<rect x="{ox + run_start:.1f}" y="{oy + y:.1f}" width="{w}" height="1" '
+                f'<rect x="{ox + run_start * scale:.1f}" y="{oy + y * scale:.1f}" width="{w * scale}" height="{scale}" '
                 f'fill="{palette[ch]}" shape-rendering="crispEdges"/>'
             )
     return "".join(rects)
@@ -401,9 +500,30 @@ def fetch_github_telemetry(offline: bool) -> dict:
         return dict(FALLBACK_GITHUB)
 
 
-def generate_profile_sheet_svg(fonts_b64: dict[str, str]) -> str:
-    """Generate top 8-bit About & Stack sheet (assets/profile_sheet.svg, 860x236)."""
-    w, h = 860, 236
+def generate_header_banner_svg(fonts_b64: dict[str, str]) -> str:
+    """Generate top 8-bit Identity Header banner (assets/header_banner.svg, 860x62)."""
+    w, h = 860, 62
+    font_css = build_font_css(fonts_b64, include_vt=True, include_pix=True)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Rodrigo Mendes - Full Stack Developer and Game Dev">
+  <defs>
+    <style>{font_css}</style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" fill="#090d14" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="0" y="0" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
+  <rect x="{w - 4}" y="0" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
+  <rect x="0" y="{h - 4}" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
+  <rect x="{w - 4}" y="{h - 4}" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
+
+  <text x="28" y="40" font-family="'VT323', monospace" font-size="32" fill="#f8fafc">Rodrigo Mendes</text>
+  <text x="{w - 28}" y="36" text-anchor="end" font-family="'Pixelify Sans', monospace" font-size="12.5" fill="#94a3b8">Full Stack Developer · Game Dev · Pelotas, RS</text>
+</svg>
+"""
+
+
+def generate_about_stack_svg(fonts_b64: dict[str, str]) -> str:
+    """Generate modular 8-bit About & Stack sheet (assets/about_stack.svg, 860x176)."""
+    w, h = 860, 176
     font_css = build_font_css(fonts_b64, include_vt=True, include_pix=True)
 
     stack_rows = [
@@ -414,7 +534,7 @@ def generate_profile_sheet_svg(fonts_b64: dict[str, str]) -> str:
     ]
 
     stack_parts: list[str] = []
-    sy = 108
+    sy = 46
     for row in stack_rows:
         sx = 532
         for item in row:
@@ -427,7 +547,7 @@ def generate_profile_sheet_svg(fonts_b64: dict[str, str]) -> str:
             sx += pw + 6
         sy += 27
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Rodrigo Mendes - About and Tech Stack">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="About Rodrigo Mendes and Tech Stack">
   <defs>
     <style>{font_css}</style>
   </defs>
@@ -438,25 +558,20 @@ def generate_profile_sheet_svg(fonts_b64: dict[str, str]) -> str:
   <rect x="0" y="{h - 4}" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
   <rect x="{w - 4}" y="{h - 4}" width="4" height="4" fill="#38bdf8" shape-rendering="crispEdges"/>
 
-  <!-- Top Header Strip -->
-  <text x="28" y="45" font-family="'VT323', monospace" font-size="30" fill="#f8fafc">Rodrigo Mendes</text>
-  <text x="{w - 28}" y="43" text-anchor="end" font-family="'Pixelify Sans', monospace" font-size="12" fill="#94a3b8">Full Stack Developer · Game Dev · Pelotas, RS</text>
-  <line x1="28" y1="64" x2="{w - 28}" y2="64" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
-
   <!-- Vertical column divider -->
-  <line x1="514" y1="80" x2="514" y2="216" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <line x1="514" y1="18" x2="514" y2="158" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
 
   <!-- Left Column: About -->
-  <text x="28" y="96" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// about</text>
-  <text x="28" y="118" font-family="'Pixelify Sans', monospace" font-size="12" fill="#e2e8f0">Full Stack Developer at COINPEL, building public and internal</text>
-  <text x="28" y="135" font-family="'Pixelify Sans', monospace" font-size="12" fill="#e2e8f0">municipal web systems with PHP, Laravel, PostgreSQL, JS &amp; Docker.</text>
+  <text x="28" y="34" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// about</text>
+  <text x="28" y="56" font-family="'Pixelify Sans', monospace" font-size="12" fill="#e2e8f0">Full Stack Developer at COINPEL, building public and internal</text>
+  <text x="28" y="73" font-family="'Pixelify Sans', monospace" font-size="12" fill="#e2e8f0">municipal web systems with PHP, Laravel, PostgreSQL, JS &amp; Docker.</text>
 
-  <text x="28" y="161" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Studying ADS @ Unisinos &amp; Computer Science @ UFPel</text>
-  <text x="28" y="181" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Backend architecture, SQL performance, REST APIs &amp; Linux</text>
-  <text x="28" y="201" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Hobbyist game dev (Godot, C++ / SDL) &amp; open-source tinkerer</text>
+  <text x="28" y="99" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Studying ADS @ Unisinos &amp; Computer Science @ UFPel</text>
+  <text x="28" y="119" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Backend architecture, SQL performance, REST APIs &amp; Linux</text>
+  <text x="28" y="139" font-family="'Pixelify Sans', monospace" font-size="11.5" fill="#cbd5e1">· Hobbyist game dev (Godot, C++ / SDL) &amp; open-source tinkerer</text>
 
   <!-- Right Column: Stack -->
-  <text x="532" y="96" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// stack</text>
+  <text x="532" y="34" font-family="'VT323', monospace" font-size="17.5" fill="#7dd3fc">// stack</text>
   {"".join(stack_parts)}
 </svg>
 """
@@ -556,28 +671,34 @@ def generate_telemetry_sheet_svg(fonts_b64: dict[str, str], telemetry: dict) -> 
 """
 
 
-def generate_button_svg(
-    width: int,
-    height: int,
-    label: str,
-    accent: str,
-    fonts_b64: dict[str, str],
-    aria_label: str,
-) -> str:
-    """Generate a sleek, thin-bordered 8-bit clickable button SVG."""
-    font_css = build_font_css(fonts_b64, include_vt=False, include_pix=True)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(aria_label)}">
+def generate_social_button_svg(link: dict, fonts_b64: dict[str, str]) -> str:
+    """Generate a custom 8-bit icon button SVG (width x 46)."""
+    w = link["width"]
+    h = 46
+    accent = link["accent"]
+    font_css = build_font_css(fonts_b64, include_vt=True, include_pix=True)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(link['alt'])}">
   <defs><style>{font_css}</style></defs>
-  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" fill="#090d14" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
-  <rect x="6" y="{height // 2 - 2}" width="3" height="3" fill="{accent}" shape-rendering="crispEdges"/>
-  <text x="{width / 2 + 3:.1f}" y="{height / 2 + 4:.1f}" text-anchor="middle" font-family="'Pixelify Sans', monospace" font-size="12" fill="#e2e8f0">{escape(label)}</text>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" fill="#090d14" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="0" y="0" width="{w}" height="2" fill="{accent}" shape-rendering="crispEdges"/>
+  <rect x="0" y="{h - 3}" width="3" height="3" fill="{accent}" shape-rendering="crispEdges"/>
+  <rect x="{w - 3}" y="{h - 3}" width="3" height="3" fill="{accent}" shape-rendering="crispEdges"/>
+  <rect x="10" y="9" width="28" height="28" fill="#0d1420" stroke="#1e293b" stroke-width="1" shape-rendering="crispEdges"/>
+  {render_pixel_icon(link["icon"], 14, 13, scale=2)}
+  <text x="46" y="21" font-family="'Pixelify Sans', monospace" font-size="12.5" fill="#f8fafc">{escape(link['title'])}</text>
+  <text x="46" y="36" font-family="'VT323', monospace" font-size="14.5" fill="{link['sub_color']}">{escape(link['subtitle'])}</text>
+  <text x="{w - 12}" y="21" text-anchor="end" font-family="'Pixelify Sans', monospace" font-size="11" fill="{accent}">↗</text>
 </svg>
 """
 
 
 def build_readme_markdown(telemetry: dict) -> str:
-    """Assemble minimalist README.md with animated WebP Hero, clickable cards, and telemetry."""
+    """Assemble modular README.md with animated WebP Hero, header, social buttons, about/stack, projects, and telemetry."""
     lang_summary = ", ".join(f"{name} ({pct}%)" for name, pct in telemetry["languages"][:5])
+    social_buttons = "\n".join(
+        f'  <a href="{s["url"]}"><img src="assets/social_{s["slug"]}.svg" alt="{escape(s["alt"])}" /></a>'
+        for s in SOCIAL_LINKS
+    )
     project_links = "<br/>\n".join(
         f'  <a href="{p["url"]}"><img src="assets/proj_{p["slug"]}.svg" alt="{escape(p["name"])} — {escape(p["desc"])}" width="860" /></a>'
         for p in PROJECTS
@@ -591,7 +712,15 @@ def build_readme_markdown(telemetry: dict) -> str:
 </div>
 
 <div align="center">
-  <img src="assets/profile_sheet.svg" alt="Rodrigo Mendes - About and Tech Stack" width="860" />
+  <img src="assets/header_banner.svg" alt="Rodrigo Mendes - Full Stack Developer &amp; Game Dev" width="860" />
+</div>
+
+<p align="center">
+{social_buttons}
+</p>
+
+<div align="center">
+  <img src="assets/about_stack.svg" alt="About Rodrigo Mendes and Tech Stack" width="860" />
 </div>
 
 <div align="center">
@@ -602,13 +731,6 @@ def build_readme_markdown(telemetry: dict) -> str:
 <div align="center">
   <a href="https://github.com/RDSM243?tab=repositories"><img src="assets/telemetry_sheet.svg" alt="GitHub Telemetry and Top Languages" width="860" /></a>
 </div>
-
-<p align="center">
-  <a href="https://rsmendes.dev.br"><img src="assets/btn_link_portfolio.svg" alt="Portfolio rsmendes.dev.br" /></a>
-  <a href="https://www.linkedin.com/in/rsmendes-dev/"><img src="assets/btn_link_linkedin.svg" alt="LinkedIn" /></a>
-  <a href="mailto:contato@rsmendes.dev.br"><img src="assets/btn_link_email.svg" alt="Email contato@rsmendes.dev.br" /></a>
-  <a href="https://github.com/RDSM243?tab=repositories"><img src="assets/btn_link_github.svg" alt="All GitHub Repositories" /></a>
-</p>
 
 <details>
 <summary>Plain-text &amp; accessible version</summary>
@@ -637,7 +759,7 @@ PHP, Laravel, PostgreSQL, Python, C++, TypeScript, JavaScript, React, Tailwind C
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate slim 8-bit SVG profile sheets & README.")
+    parser = argparse.ArgumentParser(description="Generate modular 8-bit SVG profile sheets & README.")
     parser.add_argument("--offline", action="store_true", help="Skip external API calls and use defaults.")
     args = parser.parse_args()
 
@@ -653,14 +775,13 @@ def main() -> None:
     }
 
     outputs: dict[str, str] = {
-        "profile_sheet.svg": generate_profile_sheet_svg(fonts_b64),
+        "header_banner.svg": generate_header_banner_svg(fonts_b64),
+        "about_stack.svg": generate_about_stack_svg(fonts_b64),
         "projects_header.svg": generate_projects_header_svg(fonts_b64),
         "telemetry_sheet.svg": generate_telemetry_sheet_svg(fonts_b64, telemetry),
-        "btn_link_portfolio.svg": generate_button_svg(208, 30, "· Portfolio", "#38bdf8", fonts_b64, "Portfolio"),
-        "btn_link_linkedin.svg": generate_button_svg(208, 30, "· LinkedIn", "#7dd3fc", fonts_b64, "LinkedIn"),
-        "btn_link_email.svg": generate_button_svg(208, 30, "· Email", "#f472b6", fonts_b64, "Email"),
-        "btn_link_github.svg": generate_button_svg(208, 30, "· All Repositories", "#a78bfa", fonts_b64, "All GitHub Repositories"),
     }
+    for link in SOCIAL_LINKS:
+        outputs[f"social_{link['slug']}.svg"] = generate_social_button_svg(link, fonts_b64)
     for project in PROJECTS:
         outputs[f"proj_{project['slug']}.svg"] = generate_project_card_svg(project, fonts_b64)
 
