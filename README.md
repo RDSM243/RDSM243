@@ -1,72 +1,68 @@
 <div align="center">
-  <h1>Hi There! 👋</h1>
-  <p><strong>Full Stack Developer • Linux &amp; Game Dev Enthusiast</strong></p>
+  <img src="assets/00_hero_seasons.svg" alt="RDSM243 - Rodrigo Mendes | 4-Season Coastal Lighthouse ASCII Hero" width="860" />
+</div>
+
+<div align="center">
+  <img src="assets/01_about_spring.svg" alt="01 About Me - Spring Coastal Scene" width="860" />
+</div>
+
+<div align="center">
+  <img src="assets/02_stack_summer.svg" alt="02 Tech Stack - Summer Coastal Scene" width="860" />
+</div>
+
+<div align="center">
+  <img src="assets/03_projects_autumn.svg" alt="03 Featured Projects - Autumn Coastal Scene" width="860" />
 </div>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/rsmendes-dev">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="mailto:contato@rsmendes.dev.br">
-    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  <img src="https://komarev.com/ghpvc/?username=RDSM243&style=for-the-badge&color=2563eb" alt="Profile Views" />
+  <a href="https://rsmendes.dev.br"><img src="assets/btn_proj_portfolio.svg" alt="Open rsmendes.dev.br" /></a>
+  <a href="https://github.com/RDSM243/YouTerm"><img src="assets/btn_proj_youterm.svg" alt="Open YouTerm repository" /></a>
+  <a href="https://github.com/RDSM243/fallen-lobo-driver"><img src="assets/btn_proj_fallen_lobo.svg" alt="Open fallen-lobo-driver repository" /></a>
+  <a href="https://github.com/RDSM243/SDL-2D-Game-Engine"><img src="assets/btn_proj_sdl.svg" alt="Open SDL-2D-Game-Engine repository" /></a>
+  <a href="https://github.com/RDSM243/community-plugins"><img src="assets/btn_proj_noctalia.svg" alt="Open Noctalia Plugins repository" /></a>
 </p>
 
----
-
-### 👨‍💻 About Me
-
-I'm a **Full Stack Software Developer** from Brazil, currently working at **COINPEL** building internal and public web systems for the city hall with **PHP, Laravel, PostgreSQL, JavaScript, and Docker**.
-
-- 🎓 Studying **Systems Analysis and Development** at **Unisinos** & **Computer Science** at **UFPel**
-- ⚙️ Focused on **clean backend architecture**, **SQL performance**, **REST APIs**, and **Linux systems**
-- 🎮 Hobbyist **Game Developer** — building games with **Godot** and custom low-level frameworks (**C++ / SDL**)
-- 🐧 Open-source tinkerer — from Linux userspace HID drivers to desktop shell plugins
-
----
-
-### 🛠️ Tech Stack
-
-<img align="right" alt="Coding" width="260" src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" />
-
-**Back-end & Databases**  
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-
-**Front-end**  
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-
-**DevOps, Tools & Game Dev**  
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Godot](https://img.shields.io/badge/Godot-478CBF?style=for-the-badge&logo=godot-engine&logoColor=white)
-
-<br clear="right" />
-
----
-
-### 🚀 Featured Projects
-
-| Project | Description | Stack |
-| :--- | :--- | :--- |
-| [**YouTerm**](https://github.com/RDSM243/YouTerm) | Open-source YouTube Music player for Linux with a terminal aesthetic | TypeScript, React, CSS |
-| [**fallen-lobo-driver**](https://github.com/RDSM243/fallen-lobo-driver) | Linux userspace HID driver, CLI & PyQt6 GUI for Fallen Lobo Wireless | Python, PyQt6, hidraw |
-| [**SDL-2D-Game-Engine**](https://github.com/RDSM243/SDL-2D-Game-Engine) | Custom 2D game engine built from scratch | C++, SDL |
-| [**Procedural-Generation-Test**](https://github.com/RDSM243/Procedural-Generation-Test) | Top-down 2D survival game with procedural world generation | Godot, GDScript |
-
----
-
-### 📊 GitHub Stats
+<div align="center">
+  <img src="assets/04_telemetry_winter.svg" alt="04 Telemetry and Connect - Winter Coastal Scene" width="860" />
+</div>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=RDSM243&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0f172a" alt="Rodrigo's GitHub stats" height="165" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RDSM243&layout=compact&theme=tokyonight&hide_border=true&bg_color=0f172a" alt="Top Languages" height="165" />
+  <a href="https://rsmendes.dev.br"><img src="assets/btn_link_portfolio.svg" alt="Portfolio rsmendes.dev.br" /></a>
+  <a href="https://www.linkedin.com/in/rsmendes-dev/"><img src="assets/btn_link_linkedin.svg" alt="LinkedIn" /></a>
+  <a href="mailto:contato@rsmendes.dev.br"><img src="assets/btn_link_email.svg" alt="Email contato@rsmendes.dev.br" /></a>
+  <a href="https://github.com/RDSM243?tab=repositories"><img src="assets/btn_link_github.svg" alt="All GitHub Repositories" /></a>
 </p>
+
+<div align="center">
+  <img src="assets/05_footer.svg" alt="RDSM243 4-Season ASCII Profile Footer" width="860" />
+</div>
+
+<details>
+<summary>Plain-text &amp; accessible version</summary>
+
+### Rodrigo Mendes (`RDSM243`)
+**Full Stack Software Developer • Linux & Game Dev Enthusiast**
+Location: Pelotas, RS, Brazil (Live telemetry: Spring, 29°C MAINLY CLEAR)
+
+- Currently building public and internal web systems at **COINPEL** with **PHP, Laravel, PostgreSQL, JavaScript, and Docker**.
+- Studying **Systems Analysis and Development** at **Unisinos** and **Computer Science** at **UFPel**.
+- Focused on clean backend architecture, SQL performance, REST APIs, Linux/Wayland tooling, and hobbyist game development with **Godot** and **C++ / SDL / Raylib**.
+
+#### Tech Stack
+- **Backend & Data:** PHP, Laravel, PostgreSQL, Python, C++
+- **Frontend & Web:** TypeScript, JavaScript, React, Tailwind CSS, Bootstrap
+- **Linux & Game Dev:** Linux/Wayland, Docker, Git, Godot, SDL / Raylib
+
+#### Featured Projects
+- [rsmendes.dev.br](https://rsmendes.dev.br) — Interactive personal portfolio with ASCII ocean scenes and 3D room (`React`, `Three.js`)
+- [YouTerm](https://github.com/RDSM243/YouTerm) — Open-source YouTube Music player for Linux with a terminal aesthetic (`TypeScript`, `React`)
+- [fallen-lobo-driver](https://github.com/RDSM243/fallen-lobo-driver) — Linux userspace HID driver, CLI & PyQt6 GUI for Fallen Lobo Wireless (`Python`, `PyQt6`, `hidraw`)
+- [SDL-2D-Game-Engine](https://github.com/RDSM243/SDL-2D-Game-Engine) — Custom 2D game engine built from scratch (`C++`, `SDL`)
+- [Noctalia Plugins](https://github.com/RDSM243/community-plugins) — Community desktop shell plugins (`Quick Alarm`, `Wallpaper Brightness`)
+
+#### Telemetry & Contact
+- Public Repos: **17** | Total Stars: **7** | Followers: **6**
+- Top Languages: Lua (55%), C++ (39%), TypeScript (3%), Python (2%), GDScript (1%)
+- Portfolio: https://rsmendes.dev.br | LinkedIn: https://www.linkedin.com/in/rsmendes-dev/ | Email: contato@rsmendes.dev.br
+
+</details>
