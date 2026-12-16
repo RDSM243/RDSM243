@@ -42,7 +42,7 @@ Location: Pelotas, RS, Brazil
 - Focused on backend architecture, SQL performance, REST APIs, and hobbyist game development (**Godot**, **C++ / SDL**).
 
 #### Tech Stack
-PHP, Laravel, PostgreSQL, Python, C++, TypeScript, JavaScript, React, Tailwind CSS, Linux, Docker, Git, Godot, SDL
+PHP, Laravel, PostgreSQL, Python, C++, TypeScript, JavaScript, React, Tailwind CSS, Linux, Docker, Git, Cloudflare, Godot, SDL, Raylib, Lua
 
 #### Selected Projects
 - [rsmendes.dev.br](https://rsmendes.dev.br) — Interactive portfolio with ASCII ocean & 3D room (`React`, `Three.js`)

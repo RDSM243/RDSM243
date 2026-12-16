@@ -157,6 +157,9 @@ ICON_PALETTES = {
     "C++": {"b": "#00599c", "l": "#659ad2", "w": "#ffffff"},
     "Godot": {"b": "#478cbf", "l": "#7dd3fc", "w": "#ffffff", "k": "#0f172a"},
     "SDL": {"b": "#60a5fa", "d": "#1e3a8a", "p": "#f472b6", "w": "#e2e8f0"},
+    "Cloudflare": {"o": "#f38020", "y": "#faad3f"},
+    "Raylib": {"w": "#f8fafc", "k": "#0f172a"},
+    "Lua": {"b": "#2563eb", "w": "#f8fafc"},
     "SocialPortfolio": {"c": "#38bdf8", "d": "#0f2942", "w": "#e0f2fe"},
     "SocialLinkedIn": {"b": "#1d6fb8", "w": "#f8fafc"},
     "SocialEmail": {"p": "#f472b6", "d": "#1e1629", "w": "#fbcfe8"},
@@ -330,6 +333,42 @@ ICON_SPRITES = {
         "bddddddddb",
         "bb..bb..bb",
         "b........b",
+        "..........",
+    ],
+    "Cloudflare": [
+        "..........",
+        "..........",
+        "....ooo...",
+        "..oooooy..",
+        ".oooooooy.",
+        "oooooooyyy",
+        "oooooooooo",
+        ".oooooooo.",
+        "..........",
+        "..........",
+    ],
+    "Raylib": [
+        "wwwwwwwwww",
+        "wwwwwwwwww",
+        "wwkkkkkkww",
+        "wwkkkkkkww",
+        "wwkkkkkkww",
+        "wwkkwwkkww",
+        "wwkkwwwwww",
+        "wwkkkkkkww",
+        "wwwwwwwwww",
+        "wwwwwwwwww",
+    ],
+    "Lua": [
+        "........bb",
+        "..bbbb..bb",
+        ".bbbbwwb..",
+        "bbbbbwwb..",
+        "bbbbbbbb..",
+        "bbbbbbbb..",
+        "bbbbbbbb..",
+        ".bbbbbb...",
+        "..bbbb....",
         "..........",
     ],
     "SocialPortfolio": [
@@ -529,8 +568,8 @@ def generate_about_stack_svg(fonts_b64: dict[str, str]) -> str:
     stack_rows = [
         ["PHP", "Laravel", "PostgreSQL", "Python"],
         ["TypeScript", "JS", "React", "Tailwind"],
-        ["Linux", "Docker", "Git"],
-        ["C++", "Godot", "SDL"],
+        ["Linux", "Docker", "Git", "Cloudflare"],
+        ["C++", "Godot", "SDL", "Raylib", "Lua"],
     ]
 
     stack_parts: list[str] = []
@@ -744,7 +783,7 @@ Location: Pelotas, RS, Brazil
 - Focused on backend architecture, SQL performance, REST APIs, and hobbyist game development (**Godot**, **C++ / SDL**).
 
 #### Tech Stack
-PHP, Laravel, PostgreSQL, Python, C++, TypeScript, JavaScript, React, Tailwind CSS, Linux, Docker, Git, Godot, SDL
+PHP, Laravel, PostgreSQL, Python, C++, TypeScript, JavaScript, React, Tailwind CSS, Linux, Docker, Git, Cloudflare, Godot, SDL, Raylib, Lua
 
 #### Selected Projects
 {project_bullets}
