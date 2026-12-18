@@ -711,9 +711,10 @@ def build_square_tile_grid_mask(
     cols: int,
     rows: int,
     cell_size: int,
-    half_extent: float = 0.78,
+    half_extent: float = 0.89,
     corner_radius: float = 0.28,
-    edge_feather: float = 0.14,
+    edge_feather: float = 0.18,
+    min_alpha: float = 0.16,
 ) -> Image.Image:
     """Build an 8x supersampled SDF rounded-square tile mask tiled across the grid."""
     sub = 8
@@ -731,7 +732,7 @@ def build_square_tile_grid_mask(
                     u = ((px + (sx + 0.5) / sub) / cell_size) * 2.0 - 1.0
                     qx = max(abs(u) - inner, 0.0)
                     d = math.hypot(qx, qy) - corner_radius
-                    alpha = max(0.0, min(1.0, 0.5 - d / edge_feather))
+                    alpha = max(min_alpha, min(1.0, 0.5 - d / edge_feather))
                     acc += alpha
             t_px[px, py] = int(round((acc / (sub * sub)) * 255.0))
 
@@ -766,10 +767,10 @@ def lightfield_to_square_mosaic(
             qg = max(0, min(255, int(round((g + dither) / quant_step) * quant_step)))
             qb = max(0, min(255, int(round((b + dither) / quant_step) * quant_step)))
 
-            gain = 1.16 if lum > 0.25 else 1.10
-            cr = min(255, int(qr * gain + 5))
-            cg = min(255, int(qg * gain + 6))
-            cb = min(255, int(qb * gain + 8))
+            gain = 1.08 if lum > 0.25 else 1.04
+            cr = min(255, int(qr * gain + 4))
+            cg = min(255, int(qg * gain + 5))
+            cb = min(255, int(qb * gain + 6))
             px[col, row] = (cr, cg, cb)
 
     upscaled = small.resize((cols * cell_size, rows * cell_size), Image.Resampling.NEAREST)
