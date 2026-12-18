@@ -15,7 +15,15 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT_DIR / "assets" / "hero_seasons.webp"
 FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 
-# Canvas & grid geometry: 144 x 46 cells of 6 x 8 px = 864 x 368 px
+# Default square mosaic geometry (keeps ~864x368 aspect ratio)
+SQUARE_GEOMETRIES = {
+    6: (144, 61),  # 864 x 366
+    7: (124, 53),  # 868 x 371
+    8: (108, 46),  # 864 x 368
+}
+DEFAULT_SQUARE_CELL = 8
+
+# Legacy ASCII canvas & grid geometry: 144 x 46 cells of 6 x 8 px = 864 x 368 px
 COLS = 144
 ROWS = 46
 CELL_W = 6
@@ -699,6 +707,83 @@ def lightfield_to_glowing_ascii(lightfield: Image.Image, atlas: list[Image.Image
     return out
 
 
+def build_square_tile_grid_mask(
+    cols: int,
+    rows: int,
+    cell_size: int,
+    half_extent: float = 0.78,
+    corner_radius: float = 0.28,
+    edge_feather: float = 0.14,
+) -> Image.Image:
+    """Build an 8x supersampled SDF rounded-square tile mask tiled across the grid."""
+    sub = 8
+    tile = Image.new("L", (cell_size, cell_size), 0)
+    t_px = tile.load()
+    inner = half_extent - corner_radius
+
+    for py in range(cell_size):
+        for px in range(cell_size):
+            acc = 0.0
+            for sy in range(sub):
+                v = ((py + (sy + 0.5) / sub) / cell_size) * 2.0 - 1.0
+                qy = max(abs(v) - inner, 0.0)
+                for sx in range(sub):
+                    u = ((px + (sx + 0.5) / sub) / cell_size) * 2.0 - 1.0
+                    qx = max(abs(u) - inner, 0.0)
+                    d = math.hypot(qx, qy) - corner_radius
+                    alpha = max(0.0, min(1.0, 0.5 - d / edge_feather))
+                    acc += alpha
+            t_px[px, py] = int(round((acc / (sub * sub)) * 255.0))
+
+    grid_mask = Image.new("L", (cols * cell_size, rows * cell_size), 0)
+    for r in range(rows):
+        y = r * cell_size
+        for c in range(cols):
+            grid_mask.paste(tile, (c * cell_size, y))
+    return grid_mask
+
+
+def lightfield_to_square_mosaic(
+    lightfield: Image.Image,
+    grid_mask: Image.Image,
+    mortar_bg: Image.Image,
+    cols: int,
+    rows: int,
+    cell_size: int,
+) -> Image.Image:
+    """Convert 288x92 lightfield into a glowing rounded-square pixel-mosaic frame."""
+    small = lightfield.resize((cols, rows), Image.Resampling.BILINEAR)
+    px = small.load()
+
+    quant_step = 8.0
+    for row in range(rows):
+        bayer_row = BAYER_4X4[row & 3]
+        for col in range(cols):
+            r, g, b = px[col, row]
+            lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0
+            dither = bayer_row[col & 3] * quant_step
+            qr = max(0, min(255, int(round((r + dither) / quant_step) * quant_step)))
+            qg = max(0, min(255, int(round((g + dither) / quant_step) * quant_step)))
+            qb = max(0, min(255, int(round((b + dither) / quant_step) * quant_step)))
+
+            gain = 1.16 if lum > 0.25 else 1.10
+            cr = min(255, int(qr * gain + 5))
+            cg = min(255, int(qg * gain + 6))
+            cb = min(255, int(qb * gain + 8))
+            px[col, row] = (cr, cg, cb)
+
+    upscaled = small.resize((cols * cell_size, rows * cell_size), Image.Resampling.NEAREST)
+    tile_img = Image.composite(upscaled, mortar_bg, grid_mask)
+
+    highlights = tile_img.point(lambda p: max(0, int((p - 72) * 1.05)))
+    bloom_tight = highlights.filter(ImageFilter.GaussianBlur(radius=2.0))
+    bloom_wide = highlights.filter(ImageFilter.GaussianBlur(radius=7.0)).point(lambda p: int(p * 0.38))
+
+    out = ImageChops.add(tile_img, bloom_tight)
+    out = ImageChops.add(out, bloom_wide)
+    return out
+
+
 def encode_webp(frames: list[Image.Image], out_path: Path, duration_ms: int, quality: int) -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     frames[0].save(
@@ -710,21 +795,32 @@ def encode_webp(frames: list[Image.Image], out_path: Path, duration_ms: int, qua
         loop=0,
         quality=quality,
         method=4,
+        minimize_size=True,
     )
     return out_path.stat().st_size
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render fluid 4-season glowing ASCII WebP hero.")
+    parser = argparse.ArgumentParser(description="Render fluid 4-season glowing WebP hero.")
+    parser.add_argument("--style", choices=("squares", "ascii"), default="squares", help="Tile rendering style.")
+    parser.add_argument("--cell-size", type=int, choices=tuple(SQUARE_GEOMETRIES.keys()), default=DEFAULT_SQUARE_CELL, help="Square cell size in pixels (for --style squares).")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output animated WebP path.")
-    parser.add_argument("--frames", type=int, default=128, help="Total animation frames (default 128 @ 16fps = 8s).")
-    parser.add_argument("--fps", type=int, default=16, help="Frames per second (default 16).")
+    parser.add_argument("--frames", type=int, default=96, help="Total animation frames (default 96 @ 12fps = 8s).")
+    parser.add_argument("--fps", type=int, default=12, help="Frames per second (default 12).")
     parser.add_argument("--quality", type=int, default=72, help="Initial WebP quality (auto-tuned if > 3.6 MB).")
     parser.add_argument("--save-keyframes", type=Path, help="Optional directory to save 4 seasonal PNG keyframes.")
     args = parser.parse_args()
 
     t0 = time.perf_counter()
-    atlas = build_glyph_atlas()
+    if args.style == "ascii":
+        atlas = build_glyph_atlas()
+        out_w, out_h = OUT_W, OUT_H
+    else:
+        cols, rows = SQUARE_GEOMETRIES[args.cell_size]
+        out_w, out_h = cols * args.cell_size, rows * args.cell_size
+        grid_mask = build_square_tile_grid_mask(cols, rows, args.cell_size)
+        mortar_bg = Image.new("RGB", (out_w, out_h), (2, 4, 8))
+
     frames: list[Image.Image] = []
 
     key_indices = {
@@ -739,7 +835,10 @@ def main() -> None:
     for idx in range(args.frames):
         t = idx / float(args.frames)
         lf = render_cairo_scene(t)
-        frame = lightfield_to_glowing_ascii(lf, atlas)
+        if args.style == "ascii":
+            frame = lightfield_to_glowing_ascii(lf, atlas)
+        else:
+            frame = lightfield_to_square_mosaic(lf, grid_mask, mortar_bg, cols, rows, args.cell_size)
         frames.append(frame)
         if args.save_keyframes and idx in key_indices:
             frame.save(args.save_keyframes / f"{key_indices[idx]}.png")
@@ -749,13 +848,13 @@ def main() -> None:
     size_bytes = encode_webp(frames, args.out, duration_ms, quality)
 
     # Ensure GitHub-friendly < 3.6 MB file size
-    while size_bytes > 3_600_000 and quality > 54:
-        quality -= 8
+    while size_bytes > 3_600_000 and quality > 46:
+        quality = max(46, quality - 4)
         size_bytes = encode_webp(frames, args.out, duration_ms, quality)
 
     elapsed = time.perf_counter() - t0
     print(
-        f"Rendered {len(frames)} frames ({OUT_W}x{OUT_H} @ {args.fps}fps) to {args.out} "
+        f"Rendered {len(frames)} frames ({out_w}x{out_h} @ {args.fps}fps, style={args.style}) to {args.out} "
         f"({size_bytes / (1024 * 1024):.2f} MB, q={quality}) in {elapsed:.1f}s."
     )
 
