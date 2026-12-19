@@ -53,7 +53,7 @@ PHP, Laravel, PostgreSQL, Python, C++, TypeScript, JavaScript, React, Tailwind C
 
 #### Telemetry & Contact
 - Public Repos: **17** | Total Stars: **7** | Followers: **6**
-- Top Languages: Lua (48%), C++ (35%), Python (14%), TypeScript (2%), GDScript (1%)
+- Top Languages: Lua (41%), C++ (29%), Python (27%), TypeScript (2%), GDScript (1%)
 - Portfolio: https://rsmendes.dev.br | LinkedIn: https://www.linkedin.com/in/rsmendes-dev/ | Email: contato@rsmendes.dev.br
 
 </details>
